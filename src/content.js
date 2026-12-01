@@ -11,7 +11,7 @@
      long  : shown in the Services list   -> '2 months'
    ===================================================================== */
 export const experience = {
-  android: { short: '1 yrs', long: '1 years' },
+  android: { short: '1 yr', long: '1 year' },
   web: { short: '2 yrs', long: '2 years' },
   soldering: { short: '2 mos', long: '2 months' },
   technician: { short: '2 yrs', long: '2 years' },
