@@ -4,6 +4,19 @@
    Nothing here is fetched from an API — it is all local text you own.
    ===================================================================== */
 
+/* =====================================================================
+   EXPERIENCE — change the numbers HERE and they update everywhere:
+   the hero spec sheet, the numbers block under it, and the Services rows.
+     short : shown in the hero card       -> '2 mos'
+     long  : shown in the Services list   -> '2 months'
+   ===================================================================== */
+export const experience = {
+  android: { short: '1 yrs', long: '1 years' },
+  web: { short: '2 yrs', long: '2 years' },
+  soldering: { short: '2 mos', long: '2 months' },
+  technician: { short: '2 yrs', long: '2 years' },
+}
+
 export const profile = {
   name: 'Dexter Carl S. Lozano',
   firstName: 'Dexter Carl',
@@ -16,19 +29,13 @@ export const profile = {
 
   // Portrait shown in the hero spec sheet. Drop a new file in /public and
   // point this at it; set it to null to show the framed placeholder again.
-  photo: '/photo.webp',
+  photo: null,
 
   // Small pill in the header: "Open for work" vs "Not taking work".
   available: true,
 
-  // Numbers shown in the hero spec sheet.
-  facts: {
-    technicianYears: '2 yrs',
-    webYears: '2 yrs',
-    androidMonths: '2 mos',
-    devices: '100+',
-    stack: 'Kotlin / MERN',
-  },
+  // Devices repaired — the only number not covered by EXPERIENCE above.
+  devices: '100+',
 
   links: {
     github: 'https://github.com/dxtcarl',
@@ -74,27 +81,8 @@ export const skills = [
    --------------------------------------------------------------------- */
 export const projects = [
   {
-    id: 'rockygo',
-    tag: 'APP 01',
-    name: 'RockyGo Customer',
-    summary:
-      'Food-delivery app for ordering from nearby restaurants, with city switching and a full cart-to-checkout flow.',
-    role: 'Android developer — screen UI, API wiring, device testing.',
-    stack: ['Kotlin', 'XML + DataBinding', 'REST API'],
-    status: 'Private client app',
-    link: '',
-    // Screenshots render as phone frames on the card. Replace the files in
-    // public/shots/ with your own (same names) or point these at new ones.
-    images: [
-      { src: '/shots/rockygo-home.webp', label: 'Home', alt: 'RockyGo home screen: location, search, trending restaurants nearby' },
-      { src: '/shots/rockygo-store.webp', label: 'Store', alt: 'RockyGo restaurant page for GravyBaby with hours, rating and menu' },
-      { src: '/shots/rockygo-item.webp', label: 'Item', alt: 'RockyGo menu item detail with price, note field and add to cart' },
-    ],
-    isSample: true,
-  },
-  {
     id: 'duobudget',
-    tag: 'APP 02',
+    tag: 'APP 01',
     name: 'DuoBudget',
     summary:
       'Offline-first budgeting app that tracks accounts, budgets and spending, keeping everything on the device.',
@@ -111,7 +99,7 @@ export const projects = [
   },
   {
     id: 'eetrainer',
-    tag: 'APP 03',
+    tag: 'APP 02',
     name: 'EE Trainer',
     summary:
       'Electrical-engineering reviewer app: lessons and quizzes shipped with the app so it works with no connection.',
@@ -197,7 +185,7 @@ export const setupPhotos = [
   },
   {
     src: '/shots/setup-desk-2.webp',
-    alt: 'Monitor mirroring a phone running the RockyGo app next to a page of API documentation',
+    alt: 'Monitor mirroring a phone running a delivery app next to a page of API documentation',
     caption: 'Device mirroring · API docs alongside',
   },
 ]
@@ -210,38 +198,38 @@ export const services = [
     n: '01',
     title: 'Android app builds',
     body: 'Kotlin apps from first screen to release build: UI work, REST integration, local storage, testing on real devices.',
-    experience: '2 months',
+    experience: experience.android.long,
     price: 'Contact for quote',
   },
   {
     n: '02',
     title: 'Web builds',
     body: 'MERN sites and dashboards — React front end, Node and Express API, MongoDB behind it.',
-    experience: '2 years',
+    experience: experience.web.long,
     price: 'Contact for quote',
   },
   {
     n: '03',
     title: 'Micro-soldering',
     body: 'Board-level work by hand: port and connector replacement, rework, short tracing, component swaps.',
-    experience: '2 months',
+    experience: experience.soldering.long,
     price: 'Contact for quote',
   },
   {
     n: '04',
     title: 'Bench technician',
     body: 'Day-to-day repair work: diagnostics, teardown and reassembly, screens, batteries and charging ports — tested before it goes back.',
-    experience: '2 years',
+    experience: experience.technician.long,
     price: 'Contact for quote',
   },
 ]
 
 /* Extra credibility line under the hero. Edit or delete. */
 export const statLine = [
-  { value: '2 yrs', label: 'as a technician' },
-  { value: '100+', label: 'devices repaired' },
-  { value: '2 mos', label: 'building Android' },
-  { value: '2 yrs', label: 'MERN stack' },
+  { value: experience.technician.short, label: 'as a technician' },
+  { value: profile.devices, label: 'devices repaired' },
+  { value: experience.android.short, label: 'building Android' },
+  { value: experience.web.short, label: 'MERN stack' },
 ]
 
 export const tickerWords = [

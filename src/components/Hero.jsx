@@ -1,18 +1,18 @@
-import { profile, heroLine, statLine } from '../content'
+import { profile, heroLine, statLine, experience } from '../content'
 import { asset } from '../lib/asset'
 import Reveal from './Reveal'
 
 const specRows = [
   ['Base', profile.location],
-  ['Android', `Kotlin · ${profile.facts.androidMonths}`],
-  ['Web', `MERN · ${profile.facts.webYears}`],
-  ['Technician', `${profile.facts.technicianYears} · repair work`],
-  ['Repaired', `${profile.facts.devices} devices`],
+  ['Android', `Kotlin · ${experience.android.short}`],
+  ['Web', `MERN · ${experience.web.short}`],
+  ['Technician', `${experience.technician.short} · repair work`],
+  ['Repaired', `${profile.devices} devices`],
 ]
 
 export default function Hero() {
   return (
-    <section className="blueprint relative pb-0 pt-24 md:pt-28">
+    <section className="blueprint relative pb-14 pt-24 md:pb-20 md:pt-28">
       <div className="mx-auto max-w-[1180px] px-5 md:px-8">
         <div className="flex items-center justify-between border-b border-line pb-3.5">
           <span className="kicker">Portfolio — est. 2026</span>
@@ -67,8 +67,9 @@ export default function Hero() {
                 ))}
               </dl>
 
-              <div className="p-4">
-                {profile.photo ? (
+              {/* Photo when there is one; the numbers block when there is not. */}
+              {profile.photo ? (
+                <div className="p-4">
                   <img
                     src={asset(profile.photo)}
                     alt={`Portrait of ${profile.name}`}
@@ -76,34 +77,26 @@ export default function Hero() {
                     height={1250}
                     className="h-[380px] w-full border border-line object-cover object-[50%_10%] grayscale-[15%] contrast-[1.04] transition-[filter] duration-500 hover:grayscale-0"
                   />
-                ) : (
-                  <div className="flex aspect-[3/2] w-full flex-col items-center justify-center gap-2 border border-dashed border-line bg-ink/60 px-4 text-center">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">Photo</span>
-                    <span className="font-mono text-[10px] leading-relaxed tracking-[0.08em] text-dim/80">
-                      drop a file in /public
-                      <br />
-                      then set profile.photo
-                    </span>
-                  </div>
-                )}
-              </div>
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 border-t border-line">
+                  {statLine.map((s, i) => (
+                    <div
+                      key={s.label}
+                      className={`px-4 py-4 ${i % 2 === 1 ? 'border-l border-line' : ''} ${
+                        i > 1 ? 'border-t border-line' : ''
+                      }`}
+                    >
+                      <div className="font-display text-[26px] leading-none text-paper">{s.value}</div>
+                      <div className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-dim">
+                        {s.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </Reveal>
-        </div>
-
-        {/* ---------- stat strip ---------- */}
-        <div className="mt-12 grid grid-cols-2 border-t border-line md:mt-16 md:grid-cols-4">
-          {statLine.map((s, i) => (
-            <div
-              key={s.label}
-              className={`px-1 py-5 md:px-4 ${i % 2 === 1 ? 'border-l border-line pl-4' : ''} ${
-                i > 1 ? 'border-t border-line md:border-t-0' : ''
-              } ${i > 0 ? 'md:border-l md:border-line' : ''}`}
-            >
-              <div className="font-display text-[26px] leading-none text-paper">{s.value}</div>
-              <div className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-dim">{s.label}</div>
-            </div>
-          ))}
         </div>
       </div>
     </section>

@@ -128,11 +128,11 @@ function LeadCard({ p }) {
   )
 }
 
-function Card({ p, delay }) {
+function Card({ p, delay, full = false }) {
   const shots = p.images && p.images.length > 0 ? p.images : null
 
   return (
-    <Reveal delay={delay} className="h-full">
+    <Reveal delay={delay} className={`h-full ${full ? 'md:col-span-2' : ''}`}>
       <a
         href={p.link || undefined}
         className={`group flex h-full flex-col border border-line bg-ink-2/30 p-5 transition-colors duration-200 ${
@@ -145,7 +145,7 @@ function Card({ p, delay }) {
         </div>
 
         {/* A card with no screenshots centres its text instead of leaving a void */}
-        <div className={shots ? '' : 'my-auto'}>
+        <div className={shots ? '' : 'my-auto'} style={full ? { maxWidth: '46rem' } : undefined}>
           <h3 className="mt-4 font-display text-[1.9rem] leading-[1.02] text-paper">{p.name}</h3>
           <p className="body-copy mt-3 text-[15px] leading-relaxed">{p.summary}</p>
           <div className="mt-4">
@@ -234,6 +234,11 @@ export default function Work() {
   const [lead, ...rest] = projects
   if (!lead) return null
 
+  // Cards fill two columns; if an odd number of them ends the row, the last one
+  // widens to the full width instead of leaving a hole beside it.
+  const singleCards = rest.filter((p) => !p.wide)
+  const oddLastId = singleCards.length % 2 === 1 ? singleCards[singleCards.length - 1].id : null
+
   return (
     <section id="work" className="mx-auto max-w-[1180px] px-5 py-20 md:px-8 md:py-28">
       <SectionHead
@@ -254,7 +259,7 @@ export default function Work() {
               p.wide ? (
                 <WideCard key={p.id} p={p} delay={i * 80} />
               ) : (
-                <Card key={p.id} p={p} delay={i * 80} />
+                <Card key={p.id} p={p} delay={i * 80} full={p.id === oddLastId} />
               ),
             )}
           </div>

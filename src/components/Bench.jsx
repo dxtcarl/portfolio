@@ -1,4 +1,4 @@
-import { benchJobs, benchPhoto } from '../content'
+import { benchJobs, benchPhoto, experience } from '../content'
 import { asset } from '../lib/asset'
 import SectionHead from './SectionHead'
 import Reveal from './Reveal'
@@ -11,7 +11,7 @@ export default function Bench() {
           n="02"
           label="Bench"
           title="Board-level work, logged job by job."
-          note="Repair work · 2 yrs"
+          note={`Repair work · ${experience.technician.short}`}
         />
 
         <Reveal className="mt-10 md:mt-14">
