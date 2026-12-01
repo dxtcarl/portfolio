@@ -52,7 +52,7 @@ export const heroLine =
 /* About paragraphs — 2 to 3 sentences each. Written from what you told me; edit freely. */
 export const bio = [
   'Most of my week splits in two: an Android codebase in Kotlin, and a bench under daylight where phones get opened up.',
-  'Two years as an electronics technician has put more than a hundred devices back in people\u2019s hands, and roughly the same time on the MERN stack. The Android work is newer \u2014 about two months in Kotlin so far.',
+  'Two years as an electronics technician has put more than a hundred devices back in people\u2019s hands, and roughly the same time on the MERN stack. The Android work is newer \u2014 about 1 year in Kotlin so far.',
   'I like the part of the job where something is broken and the fix has to be exact: a cold joint, a bad port, a layout that does not match the design.',
 ]
 
