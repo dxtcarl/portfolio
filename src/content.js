@@ -120,6 +120,19 @@ export const projects = [
     status: 'Capstone · team project',
     link: 'https://github.com/ryan-lintag/ctsdo_frontend',
     wide: true,
+    // Wide (non-phone) screenshots — shown in browser frames under the text.
+    images: [
+      {
+        src: '/shots/ctsdo-home.webp',
+        label: 'Home',
+        alt: 'CTSDO public home page: navigation, signup call to action and the office introduction',
+      },
+      {
+        src: '/shots/ctsdo-enrollment.webp',
+        label: 'Enrollment',
+        alt: 'CTSDO enrollment steps: create an account, choose a course, fill out the form, application review',
+      },
+    ],
     // Modules verified against the repo's routes and models.
     modules: [
       { name: 'Public site', detail: 'Home, about and FAQ — text editable from admin settings' },

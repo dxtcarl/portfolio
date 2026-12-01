@@ -225,6 +225,33 @@ function WideCard({ p, delay }) {
             </ul>
           </div>
         </div>
+
+        {/* Wide web screenshots in browser frames — not phone-shaped. */}
+        {p.images && p.images.length > 0 ? (
+          <div className="mt-7 grid gap-4 sm:grid-cols-2">
+            {p.images.map((img) => (
+              <figure key={img.src} className="overflow-hidden border border-line bg-ink">
+                <div className="flex items-center gap-1.5 border-b border-line px-3 py-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-dim/50" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-dim/50" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-dim/50" />
+                  <span className="ml-auto font-mono text-[9px] uppercase tracking-[0.14em] text-dim">
+                    {img.label}
+                  </span>
+                </div>
+                <img
+                  src={asset(img.src)}
+                  alt={img.alt}
+                  width={1800}
+                  height={996}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full"
+                />
+              </figure>
+            ))}
+          </div>
+        ) : null}
       </a>
     </Reveal>
   )
